@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilinmw | Pixel Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="bg-carousel">
+        <div class="bg-slide active" style="background-image: url('assets/images/souls_bg1.png');"></div>
+        <div class="bg-slide" style="background-image: url('assets/images/souls_bg2.png');"></div>
+    </div>
+    <div class="crt-overlay"></div>
+    <div class="container">
+        <header>
+            <div class="logo">UNDEAD: <span class="highlight">PILINMW</span></div>
+            <div class="status-bar">
+                <span>SOUL LVL: 1</span>
+                <span>HP: 100/100</span>
+                <span>SOULS: 0</span>
+                <button id="sound-toggle" class="icon-btn">� MUTE</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="avatar-container">
+                    <img src="https://avatars.githubusercontent.com/u/165154945?v=4" alt="pilinmw avatar" id="gh-avatar"
+                        class="pixel-avatar">
+                </div>
+                <div class="intro-box">
+                    <p class="console-text" id="typing-text"></p>
+                    <span class="cursor">█</span>
+                </div>
+            </section>
+
+            <section class="card-grid">
+                <!-- Profile Stats -->
+                <div class="pixel-card">
+                    <h3><span class="icon">📜</span> STATS</h3>
+                    <ul class="stats-list">
+                        <li><span>CLASS:</span> <span class="val" id="gh-bio">Developer</span></li>
+                        <li><span>JOINED:</span> <span class="val" id="gh-joined">LOADING...</span></li>
+                        <li><span>REPOS:</span> <span class="val" id="gh-repos">0</span></li>
+                        <li><span>FOLLOWING:</span> <span class="val" id="gh-following">0</span></li>
+                    </ul>
+                </div>
+
+                <div class="pixel-card">
+                    <h3><span class="icon">⚔️</span> SKILLS</h3>
+                    <div class="skill-bar-container">
+                        <label>Frontend (HTML/JS/CSS)</label>
+                        <div class="skill-bar">
+                            <div class="fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-container">
+                        <label>AI & Python</label>
+                        <div class="skill-bar">
+                            <div class="fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-container">
+                        <label>Pixel Design</label>
+                        <div class="skill-bar">
+                            <div class="fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div class="pixel-card">
+                    <h3><span class="icon">🔗</span> CONNECT</h3>
+                    <div class="buttons">
+                        <a href="https://github.com/pilinmw" target="_blank" class="pixel-btn">
+                            <span class="btn-icon">📂</span> GITHUB
+                        </a>
+                        <a href="https://x.com/" target="_blank" class="pixel-btn">
+                            <span class="btn-icon">🐦</span> TWITTER
+                        </a>
+                        <a href="lingxiao0324@foxmail.com" class="pixel-btn">
+                            <span class="btn-icon">📧</span> EMAIL
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Campaign -->
+            <section class="education-section">
+                <h2 class="section-title">> CAMPAIGN LOG (EDUCATION)</h2>
+                <div class="battle-timeline">
+                    <!-- Stage 0: Spawn -->
+                    <div class="stage cleared">
+                        <div class="scene">
+                            <!-- Icon Option: Egg/Spawn -->
+                            <span class="loot-drop" style="position:static; animation: none; font-size: 2rem;">🐣</span>
+                        </div>
+                        <div class="stage-info-card">
+                            <h4>SPAWN POINT</h4>
+                            <p>Planet Earth</p>
+                            <span class="clear-time">2004</span>
+                        </div>
+                    </div>
+
+                    <!-- Stage 1: Kindergarten -->
+                    <div class="stage cleared">
+                        <div class="scene">
+                            <!-- Icon Option: Music Note for 'Sound of Music' -->
+                            <span class="loot-drop" style="position:static; animation: none; font-size: 2rem;">🎵</span>
+                        </div>
+                        <div class="stage-info-card">
+                            <h4>LVL 1: Noob</h4>
+                            <p>Sound of Music KG</p>
+                            <span class="clear-time">Early Game</span>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2: Primary -->
+                    <div class="stage cleared">
+                        <div class="scene">
+                            <!-- Icon Option: Backpack/Book -->
+                            <span class="loot-drop" style="position:static; animation: none; font-size: 2rem;">🎒</span>
+                        </div>
+                        <div class="stage-info-card">
+                            <h4>LVL 5: Primary</h4>
+                            <p>Xuefu Primary</p>
+                            <span class="clear-time">2011 - 2017</span>
+                        </div>
+                    </div>
+
+                    <!-- Stage 3: Junior High -->
+                    <div class="stage cleared">
+                        <div class="scene">
+                            <!-- Icon Option: Sword/Item -->
+                            <span class="loot-drop"
+                                style="position:static; animation: none; font-size: 2rem;">🗡️</span>
+                        </div>
+                        <div class="stage-info-card">
+                            <h4>LVL 10: Junior</h4>
+                            <p>Xuefu Middle</p>
+                            <span class="clear-time">2015 - 2018</span>
+                        </div>
+                    </div>
+
+                    <!-- Stage 4: Senior High -->
+                    <div class="stage cleared">
+                        <div class="scene">
+                            <!-- Icon Option: Shield/Award -->
+                            <span class="loot-drop"
+                                style="position:static; animation: none; font-size: 2rem;">🛡️</span>
+                        </div>
+                        <div class="stage-info-card">
+                            <h4>LVL 15: Senior</h4>
+                            <p>SZ Senior High</p>
+                            <span class="clear-time">2018 - 2021</span>
+                        </div>
+                    </div>
+
+                    <!-- Stage 5: Undergraduate -->
+                    <div class="stage cleared">
+                        <div class="scene">
+                            <span class="loot-drop" style="position:static; animation: none; font-size: 2rem;">🏫</span>
+                        </div>
+                        <div class="stage-info-card">
+                            <h4>LVL 20: Bachelor's</h4>
+                            <p>FNU & Huddersfield</p>
+                            <span class="clear-time">2021 - 2025</span>
+                        </div>
+                    </div>
+
+                    <!-- Stage 6 (Current Boss: Master's) -->
+                    <div class="stage active-battle">
+                        <div class="scene">
+                            <div class="hero-sprite">🤺</div>
+                            <div class="boss-sprite">�</div>
+                            <div class="damage-number">-500</div>
+                        </div>
+                        <div class="stage-info-card">
+                            <h4 class="warning">BOSS: Master's</h4>
+                            <p>Current Quest</p>
+                            <span class="clear-time">FIGHTING...</span>
+                        </div>
+                    </div>
+
+                    <!-- Stage 6: PhD (Locked/Future) -->
+                    <div class="stage locked">
+                        <div class="scene">
+                            <span class="loot-drop" style="position:static; animation: none; font-size: 2rem;">🎓</span>
+                        </div>
+                        <div class="stage-info-card">
+                            <h4>DLC: PhD</h4>
+                            <p>?</p>
+                            <span class="clear-time">?</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quests-section">
+                <h2 class="section-title">> RECENT QUESTS</h2>
+                <div class="quest-grid">
+                    <div class="quest-card">
+                        <div class="quest-header">
+                            <span class="quest-icon">🏆</span>
+                            <span class="quest-title">Project Alpha</span>
+                        </div>
+                        <p class="quest-desc">A legendary tool for digital exploration.</p>
+                        <div class="quest-meta">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="status">COMPLETE</span>
+                        </div>
+                    </div>
+
+                    <div class="quest-card">
+                        <div class="quest-header">
+                            <span class="quest-icon">🔮</span>
+                            <span class="quest-title">Mystic Script</span>
+                        </div>
+                        <p class="quest-desc">Automating the arcane arts of data processing.</p>
+                        <div class="quest-meta">
+                            <span class="tag">Python</span>
+                            <span class="tag">AI</span>
+                            <span class="status">IN PROGRESS</span>
+                        </div>
+                    </div>
+
+                    <div class="quest-card locked">
+                        <div class="quest-header">
+                            <span class="quest-icon">🔒</span>
+                            <span class="quest-title">Locked Quest</span>
+                        </div>
+                        <p class="quest-desc">Reach Level 5 to unlock this project.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div id="minigame-container">
+                <canvas id="souls-game" width="800" height="200"></canvas>
+                <div id="game-ui">
+                    <p>PRESS <span class="key">SPACE</span> TO JUMP</p>
+                    <p id="game-score">SCORE: 0</p>
+                    <button id="start-game-btn" class="pixel-btn">ENTER ABYSS</button>
+                </div>
+            </div>
+            <div class="footer-content">
+                <p>© 2026 PILINMW. PREPARE TO DIE.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
