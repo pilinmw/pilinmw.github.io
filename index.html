@@ -129,6 +129,15 @@ section.plain{padding-block:96px}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:36px}
 .rules h4{margin:0 0 6px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cobalt)}
 .rules p{margin:0;font-family:var(--serif);font-size:20px;line-height:1.4}
+.contact{padding-top:24px}
+.contact-lede{color:var(--soft);margin:12px 0 0;max-width:34em}
+.contact-list{margin-top:32px;border-top:1px solid var(--hush)}
+.crow{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-block:16px;border-bottom:1px solid var(--hush)}
+.ck{font:12px var(--mono);color:var(--soft);width:7.5em;flex:none;letter-spacing:.04em}
+.cv{font-family:var(--serif);font-size:clamp(20px,2.6vw,28px);line-height:1.25;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+a.cv:hover{color:var(--cobalt)}
+.copy{margin-left:auto;font:500 12px var(--mono);background:var(--hush);color:var(--ink);border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+.copy:hover{background:var(--cobalt);color:var(--cobalt-ink)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:40px 32px;font:12px var(--mono);color:var(--soft);border-top:1px solid var(--hush)}
 
 @media (max-width:760px){
@@ -206,6 +215,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <a href="#about" data-nav="about"><span lang="zh">关于</span><span lang="en">about</span></a>
     <a href="#skills" data-nav="skills"><span lang="zh">能力</span><span lang="en">skills</span></a>
     <a href="#work" data-nav="work"><span lang="zh">项目</span><span lang="en">work</span></a>
+    <a href="#contact" data-nav="contact"><span lang="zh">联系</span><span lang="en">contact</span></a>
   </nav>
   <div class="right">
     <button id="lang" type="button">EN</button>
@@ -325,8 +335,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <div><h4>03 guard</h4><p><span lang="zh">模型说出的数字和链接，必须能在工具结果里找到。</span><span lang="en">Numbers and links a model states must trace back to tool output.</span></p></div>
     </div>
   </div></section>
+
+  <section class="plain contact" id="contact"><div class="wrap">
+    <p class="eyebrow"><span lang="zh">联系</span><span lang="en">contact</span></p>
+    <h2 class="sec-title"><span lang="zh">打个招呼</span><span lang="en">Say hello</span></h2>
+    <p class="contact-lede"><span lang="zh">实习、合作、或者只是想聊聊你在做的东西，都可以找我。</span><span lang="en">Internships, collaborations, or just to talk about what you are building.</span></p>
+    <div class="contact-list">
+      <div class="crow"><span class="ck">email</span><span class="cv" id="mail">dagmarrodriguez381@gmail.com</span><button type="button" class="copy" id="copyMail"><span lang="zh">复制</span><span lang="en">copy</span></button></div>
+      <div class="crow"><span class="ck">linkedin</span><a class="cv" href="https://www.linkedin.com/in/yang-lynn-1426793bb/">Yang Lynn ↗</a></div>
+      <div class="crow"><span class="ck">github</span><a class="cv" href="https://github.com/pilinmw">pilinmw ↗</a></div>
+      <div class="crow"><span class="ck">based in</span><span class="cv">Canberra, Australia</span></div>
+    </div>
+  </div></section>
 </main>
 
+<script>
+(function(){var b=document.getElementById('copyMail'),m=document.getElementById('mail');
+  b.addEventListener('click',function(){var t=m.textContent,lbl=document.body.classList.contains('en')?'copied':'已复制';
+    function done(){var o=b.innerHTML;b.textContent=lbl;setTimeout(function(){b.innerHTML=o},1400)}
+    function sel(){var r=document.createRange();r.selectNodeContents(m);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+    try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}});})();
+</script>
 <footer><div class="wrap">
   <span>© 2026 pilinmw · canberra</span>
   <span>products · infrastructure · research · community</span>
@@ -365,7 +394,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
   /* ============ 1 · hero character field ============ */
   /* my labels: each has a few languages; every change picks a label, a language and a typeface at random */
-  var LABELS=[['Lingxiao'],['Sean'],['pilinmw'],['Canberra','Camberra'],['Australia','Australie','Australien'],['China','Chine','Cina']];
+  var LABELS=[['Lingxiao'],['Sean'],['pilinmw'],['Canberra'],['Australia'],['China']];
   var LAT=[['Geist',600],['Bricolage Grotesque',700],['Playfair Display',700],['Space Mono',700],['DM Serif Display',400],['Newsreader',500]];
   var CJKF=[['Noto Serif SC',900],['Ma Shan Zheng',400],['ZCOOL XiaoWei',400],['Noto Sans SC',700]];
   var cur={text:'Sean',font:['Playfair Display',700]},li=1;
@@ -633,6 +662,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   }
   /* nav: land a little way into each pinned scene so its content is already in place */
   navs.forEach(function(a){a.addEventListener('click',function(e){if(!MOTION)return;e.preventDefault();
+    if(a.dataset.nav==='contact')return;
     var el=document.getElementById(a.dataset.nav),k={about:.3,skills:.55,work:.08}[a.dataset.nav];
     scrollTo({top:el.offsetTop+(el.offsetHeight-innerHeight)*k,behavior:'smooth'})})});
 
