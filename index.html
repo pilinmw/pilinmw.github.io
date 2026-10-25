@@ -36,7 +36,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-off
 body.en [lang="zh"],body:not(.en) [lang="en"]{display:none}
 
 /* top bar floats over the pinned scenes */
-.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:20}
+.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:20;background:linear-gradient(var(--paper) 62%,color-mix(in srgb,var(--paper) 0%,transparent))}
 .bar .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:14px;gap:12px;max-width:none;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .logo{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--mono);text-decoration:none;letter-spacing:-.02em}
 .logo svg{width:26px;height:22px;color:var(--ink)}
@@ -342,9 +342,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <p class="contact-lede"><span lang="zh">实习、合作、或者只是想聊聊你在做的东西，都可以找我。</span><span lang="en">Internships, collaborations, or just to talk about what you are building.</span></p>
     <div class="contact-list">
       <div class="crow"><span class="ck">email</span><span class="cv" id="mail">dagmarrodriguez381@gmail.com</span><button type="button" class="copy" id="copyMail"><span lang="zh">复制</span><span lang="en">copy</span></button></div>
-      <div class="crow"><span class="ck">linkedin</span><a class="cv" href="https://www.linkedin.com/in/yang-lynn-1426793bb/">Yang Lynn ↗</a></div>
+      <div class="crow"><span class="ck">linkedin</span><a class="cv" href="https://www.linkedin.com/in/sean-yang-1426793bb">Sean Yang ↗</a></div>
       <div class="crow"><span class="ck">github</span><a class="cv" href="https://github.com/pilinmw">pilinmw ↗</a></div>
-      <div class="crow"><span class="ck">based in</span><span class="cv">Canberra, Australia</span></div>
     </div>
   </div></section>
 </main>
@@ -661,10 +660,35 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     }
   }
   /* nav: land a little way into each pinned scene so its content is already in place */
-  navs.forEach(function(a){a.addEventListener('click',function(e){if(!MOTION)return;e.preventDefault();
-    if(a.dataset.nav==='contact')return;
-    var el=document.getElementById(a.dataset.nav),k={about:.3,skills:.55,work:.08}[a.dataset.nav];
-    scrollTo({top:el.offsetTop+(el.offsetHeight-innerHeight)*k,behavior:'smooth'})})});
+  /* nav: a wave of characters covers the screen, the page jumps underneath, then the wave lifts.
+     Pinned scenes land a little way in, so their content is already in place. */
+  function targetY(id){var el=document.getElementById(id);if(!el)return 0;
+    var k=MOTION?({about:.3,skills:.55,work:.08}[id]):undefined;
+    return k===undefined?el.offsetTop:el.offsetTop+(el.offsetHeight-innerHeight)*k}
+  var jumping=false;
+  function asciiJump(y){
+    if(reduce||jumping){scrollTo(0,y);return}jumping=true;
+    var c=document.createElement('canvas');c.setAttribute('aria-hidden','true');
+    c.style.cssText='position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none';document.body.appendChild(c);
+    var x=c.getContext('2d'),d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    var cw=W<520?11:14,chh=cw*1.4,C=Math.ceil(W/cw),Rw=Math.ceil(H/chh),cells=[],down=y<scrollY;
+    for(var r=0;r<Rw;r++)for(var q=0;q<C;q++){var f=down?r/Rw:1-r/Rw;cells.push({x:q*cw,y:r*chh,a:f*.75+Math.random()*.25,b:f*.7+Math.random()*.3,ch:rc()})}
+    var col=cssVar('--cobalt'),bg=cssVar('--paper'),t0=performance.now(),IN=360,HOLD=90,OUT=520,jumped=false;
+    x.font='600 '+(cw*.95)+'px "Geist Mono",monospace';x.textBaseline='top';
+    (function f(){var t=performance.now()-t0,pin=Math.min(1,t/IN),pout=Math.min(1,Math.max(0,(t-IN-HOLD)/OUT));
+      pin=1-Math.pow(1-pin,2);pout=pout*pout*(3-2*pout);
+      if(pin>=1&&!jumped){jumped=true;scrollTo(0,y)}
+      x.clearRect(0,0,W,H);
+      /* a paper wash fills in behind the characters at full cover, so the jump itself is never seen */
+      var wash=pin>=1?Math.max(0,1-pout*1.6):Math.max(0,(pin-.6)/.4);if(wash>0){x.globalAlpha=wash;x.fillStyle=bg;x.fillRect(0,0,W,H)}
+      x.fillStyle=col;
+      for(var i=0;i<cells.length;i++){var e=cells[i];if(e.a>pin)continue;if(pout>0&&e.b<pout)continue;
+        if(Math.random()<.15)e.ch=rc();var fa=Math.min(1,(pin-e.a)*5),fo=pout>0?Math.min(1,(e.b-pout)*5+.2):1;
+        x.globalAlpha=Math.max(0,.8*fa*fo);x.fillText(e.ch,e.x,e.y)}
+      if(pout<1)requestAnimationFrame(f);else{c.remove();jumping=false}})();
+  }
+  navs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();asciiJump(targetY(a.dataset.nav))})});
+  var logo=document.querySelector('.logo');if(logo)logo.addEventListener('click',function(e){e.preventDefault();asciiJump(0)});
 
   function start(){var go=function(){build();buildFrog();buildArts();plates();layout();drawField();requestAnimationFrame(tick)};
     (document.fonts&&document.fonts.load?document.fonts.load(fontStr(cur.font,40),cur.text):Promise.resolve()).catch(function(){}).then(go)}
