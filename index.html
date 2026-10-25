@@ -683,7 +683,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
          where it has gone, the page shows. So page and characters never show through each other. */
       for(var i=0;i<cells.length;i++){var e=cells[i];if(e.a>pin)continue;if(pout>0&&e.b<pout)continue;
         if(Math.random()<.15)e.ch=rc();var fa=Math.min(1,(pin-e.a)*6),fo=pout>0?Math.min(1,(e.b-pout)*6):1,k=Math.max(0,fa*fo);
-        x.globalAlpha=k;x.fillStyle=bg;x.fillRect(e.x-.5,e.y-.5,cw+1,chh+1);
+        x.globalAlpha=pout>0?1:fa;x.fillStyle=bg;x.fillRect(e.x-.5,e.y-.5,cw+1,chh+1);
         x.globalAlpha=.8*k;x.fillStyle=col;x.fillText(e.ch,e.x,e.y)}
       if(pout<1)requestAnimationFrame(f);else{c.remove();jumping=false}})();
   }
@@ -743,7 +743,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     for(var r=0;r<rows;r++)for(var c=0;c<cols;c++)cells.push({x:c*cw,y:r*ch,a:(1-r/rows)*.78+Math.random()*.22,b:(1-r/rows)*.72+Math.random()*.28,ch:pick(LAT)});
     var col=cssVar('--cobalt'),t0=performance.now(),IN=620,HOLD=120,OUT=820,cleared=false;
     var inner=splash.querySelector('.inner');inner.style.transition='opacity .22s ease, transform .5s ease';inner.style.opacity=0;inner.style.transform='translateY(-8px)';var sk=splash.querySelector('.skip');if(sk)sk.style.visibility='hidden';
-    x.font='600 '+(cw*.95)+'px "Geist Mono",monospace';x.textBaseline='top';
+    x.font='600 '+(cw*.95)+'px "Geist Mono",monospace';x.textBaseline='top';var paperC=cssVar('--paper');
     return new Promise(function(res){
       (function f(){var t=performance.now()-t0;x.clearRect(0,0,W,H);x.fillStyle=col;
         var pin=Math.min(1,t/IN),pout=Math.min(1,Math.max(0,(t-IN-HOLD)/OUT));pin=1-Math.pow(1-pin,2);pout=pout*pout*(3-2*pout);
@@ -751,8 +751,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         for(var i=0;i<cells.length;i++){var e=cells[i];
           if(e.a>pin)continue; if(pout>0&&e.b<pout)continue;
           if(Math.random()<.12)e.ch=pick(LAT);
-          var fa=Math.min(1,(pin-e.a)*5),fo=pout>0?Math.min(1,(e.b-pout)*5+.2):1;
-          x.globalAlpha=Math.max(0,.82*fa*fo);x.fillText(e.ch,e.x,e.y)}
+          /* same as the nav transition: each character keeps its own paper tile while it is there */
+          var fa=Math.min(1,(pin-e.a)*6),fo=pout>0?Math.min(1,(e.b-pout)*6):1,k=Math.max(0,fa*fo);
+          if(pout>0){x.globalAlpha=1;x.fillStyle=paperC;x.fillRect(e.x-.5,e.y-.5,cw+1,ch+1)}
+          x.globalAlpha=.82*k;x.fillStyle=col;x.fillText(e.ch,e.x,e.y)}
         if(pout<1)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);cv.remove();splash.remove();res()}})();
     });
   }
