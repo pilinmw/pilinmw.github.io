@@ -679,12 +679,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       pin=1-Math.pow(1-pin,2);pout=pout*pout*(3-2*pout);
       if(pin>=1&&!jumped){jumped=true;scrollTo(0,y)}
       x.clearRect(0,0,W,H);
-      /* a paper wash fills in behind the characters at full cover, so the jump itself is never seen */
-      var wash=pin>=1?Math.max(0,1-pout*1.6):Math.max(0,(pin-.6)/.4);if(wash>0){x.globalAlpha=wash;x.fillStyle=bg;x.fillRect(0,0,W,H)}
-      x.fillStyle=col;
+      /* each character carries its own tile of paper: where a character sits, the page under it is hidden;
+         where it has gone, the page shows. So page and characters never show through each other. */
       for(var i=0;i<cells.length;i++){var e=cells[i];if(e.a>pin)continue;if(pout>0&&e.b<pout)continue;
-        if(Math.random()<.15)e.ch=rc();var fa=Math.min(1,(pin-e.a)*5),fo=pout>0?Math.min(1,(e.b-pout)*5+.2):1;
-        x.globalAlpha=Math.max(0,.8*fa*fo);x.fillText(e.ch,e.x,e.y)}
+        if(Math.random()<.15)e.ch=rc();var fa=Math.min(1,(pin-e.a)*6),fo=pout>0?Math.min(1,(e.b-pout)*6):1,k=Math.max(0,fa*fo);
+        x.globalAlpha=k;x.fillStyle=bg;x.fillRect(e.x-.5,e.y-.5,cw+1,chh+1);
+        x.globalAlpha=.8*k;x.fillStyle=col;x.fillText(e.ch,e.x,e.y)}
       if(pout<1)requestAnimationFrame(f);else{c.remove();jumping=false}})();
   }
   navs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();asciiJump(targetY(a.dataset.nav))})});
