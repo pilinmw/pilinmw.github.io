@@ -287,33 +287,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
           <a class="go" href="https://siah.moteelabs.com"><span lang="zh">进入社区 ↗</span><span lang="en">visit ↗</span></a>
         </div>
       </article>
-      <article class="card" style="--r:1.8deg">
-        <div class="plate" data-seed="API"><canvas></canvas><span class="glyph">API</span></div>
-        <div class="meta">
-          <div class="row1"><h3>pilinmw API</h3><span class="status wip"><span lang="zh">建设中</span><span lang="en">building</span></span></div>
-          <p><span lang="zh">模型网关：一个接口接多家模型，统一密钥、限流、自动降级，记录每次调用的用量和成本。</span><span lang="en">A model gateway: one endpoint for several providers, with keys, rate limits, fallback, and per-call usage and cost.</span></p>
-          <div class="tags" data-hl="1,4"><span>openai-compatible</span><span>keys</span><span>rate limits</span><span>fallback</span><span>usage</span><span>cost</span></div>
-          <span class="go off"><span lang="zh">即将开放</span><span lang="en">coming soon</span></span>
-        </div>
-      </article>
-      <article class="card" style="--r:-1.6deg">
-        <div class="plate" data-seed="Agent"><canvas></canvas><span class="glyph">A</span></div>
-        <div class="meta">
-          <div class="row1"><h3>pilinmw Agent</h3><span class="status plan"><span lang="zh">计划中</span><span lang="en">planned</span></span></div>
-          <p><span lang="zh">独立的新 agent 项目，方向待定。上线时带在线体验、代码和运行数据。</span><span lang="en">A separate new agent project, scope to be announced. It will launch with a demo, code and usage data.</span></p>
-          <span class="go off">—</span>
-        </div>
-      </article>
-      <article class="card" style="--r:2.4deg">
-        <div class="plate" data-seed="notes"><canvas></canvas><span class="glyph">记</span></div>
-        <div class="meta">
-          <div class="row1"><h3><span lang="zh">实验笔记</span><span lang="en">Lab notes</span></h3><span class="status wip"><span lang="zh">整理中</span><span lang="en">drafting</span></span></div>
-          <p><span lang="zh">迭代记录和免费模型实测：哪个模型在哪类任务上靠谱，429 和超时时怎么切换。</span><span lang="en">Iteration logs and free-model tests: which model holds up on which task, and how to fail over on 429s and timeouts.</span></p>
-          <span class="go off">—</span>
-        </div>
-      </article>
     </div>
-    <div class="counter" id="counter">01 / 04</div>
+    <div class="counter" id="counter">01 / 01</div>
     <div class="now-title" id="nowTitle"></div>
   </div></div>
 
@@ -332,7 +307,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <h2 class="sec-title"><span lang="zh">打个招呼</span><span lang="en">Say hello</span></h2>
     <p class="contact-lede"><span lang="zh">实习、合作、或者只是想聊聊你在做的东西，都可以找我。</span><span lang="en">Internships, collaborations, or just to talk about what you are building.</span></p>
     <div class="contact-list">
-      <div class="crow"><span class="ck">email</span><span class="cv" id="mail">dagmarrodriguez381@gmail.com</span><button type="button" class="copy" id="copyMail"><span lang="zh">复制</span><span lang="en">copy</span></button></div>
+      <div class="crow"><span class="ck">email</span><span class="cv" id="mail">seanyang0324@gmail.com</span><button type="button" class="copy" id="copyMail"><span lang="zh">复制</span><span lang="en">copy</span></button></div>
       <div class="crow"><span class="ck">linkedin</span><a class="cv" href="https://www.linkedin.com/in/sean-yang-1426793bb">Sean Yang ↗</a></div>
       <div class="crow"><span class="ck">github</span><a class="cv" href="https://github.com/pilinmw">pilinmw ↗</a></div>
     </div>
@@ -635,7 +610,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
           el.style.transform='translate('+X+'px,'+(Y-x*H*.6)+'px) rotate('+R+'deg) scale('+S1+')';el.style.zIndex=Z;el.style.opacity=1-x});
         if(!renderArts._t||now-renderArts._t>120){renderArts._t=now;renderArts()}}
       /* work: project cards stream from the bottom-left corner to the top-right, one after another */
-      if(pw.vis){var N=cards.length,k=ease(clamp((pw.p-.04)/.9)),tx=lerp(L.pad,W-L.pad-L.track,k);
+      if(pw.vis){var N=cards.length,k=ease(clamp((pw.p-.04)/.9)),tx=N<2?(W-L.track)/2:lerp(L.pad,W-L.pad-L.track,k);
         deck.style.transform='translateX('+tx+'px)';
         var mid=W/2,best=0,bd=1e9;cards.forEach(function(c,i){var cx=tx+L.cx[i];var d=Math.abs(cx-mid);if(d<bd){bd=d;best=i}});
         cards.forEach(function(c,i){c.classList.toggle('dim',i!==best)});
